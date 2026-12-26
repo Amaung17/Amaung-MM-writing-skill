@@ -1,0 +1,46 @@
+name: Validate Burmese Agent Skills
+
+on:
+  pull_request:
+    paths:
+      - "**/SKILL.md"
+      - "**/references/**"
+      - "evals/**"
+      - "scripts/validate_skills_assets.py"
+      - "tests/**"
+      - ".github/workflows/validate-skills.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/SKILL.md"
+      - "**/references/**"
+      - "evals/**"
+      - "scripts/validate_skills_assets.py"
+      - "tests/**"
+      - ".github/workflows/validate-skills.yml"
+  workflow_dispatch:
+
+jobs:
+  validate-assets:
+    name: Validate Skills, Assets, Fixtures & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run skill & asset validation script
+        run: |
+          python3 scripts/validate_skills_assets.py \
+            --repo-root . \
+            --termbase burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv \
+            --evals evals/fixtures.json
