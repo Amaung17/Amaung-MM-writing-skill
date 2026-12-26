@@ -1,0 +1,16 @@
+{
+  "chapter": 4,
+  "timeline_day": "Day 2 - Late Evening",
+  "revealed_facts": [
+    "Character A knows the contract draft was altered.",
+    "Character B still believes the shipment arrived on time."
+  ],
+  "active_registers": {
+    "narration": "close_third_literary",
+    "dialogue_A_to_B": "guarded_polite"
+  },
+  "locked_names": {
+    "Thura": "သူရ",
+    "May Zin": "မေဇင်"
+  }
+}

@@ -1,0 +1,29 @@
+# Pāḷi/Sanskrit loanword allowlist — approved spellings and stacked forms
+# Template created 2026-12-26; the original Gemini conversation named this file
+# but never gave its contents. One approved spelling per line; add as verified.
+# Do not flag these as spelling errors.
+ဓမ္မ
+သံဃာ
+ပညာ
+မေတ္တာ
+ဗုဒ္ဓ
+သစ္စာ
+အနိစ္စ
+ဒုက္ခ
+အနတ္တ
+ကမ္မ
+သီလ
+သမာဓိ
+ဝိပဿနာ
+နိဗ္ဗာန
+သံသရာ
+စေတနာ
+ကရုဏာ
+မုဒိတာ
+ဥပေက္ခာ
+အင်္ဂလိပ်
+ပြဿနာ
+အဓိဋ္ဌာန်
+သဒ္ဓါ
+ဝီရိယ
+သတိ

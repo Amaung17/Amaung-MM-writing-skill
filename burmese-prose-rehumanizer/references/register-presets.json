@@ -1,0 +1,72 @@
+{
+  "_note": "Template created 2026-12-26 to fill the reference named in burmese-prose-rehumanizer/SKILL.md; the original Gemini conversation named this file but never gave its contents. Edit freely.",
+  "presets": {
+    "Clean Standard": {
+      "use_for": "Default: articles, emails, editorial copy",
+      "sentence_endings": [
+        "တယ်",
+        "ပါတယ်",
+        "ဖြစ်တယ်"
+      ],
+      "pronouns": "ကျွန်တော်/ကျွန်မ only when the source has a first person",
+      "avoid": [
+        "ခြင်း/မှု nominalization stacking",
+        "ဖြစ်သောကြောင့် ဖြစ်ပါသည်",
+        "literal English connector calques"
+      ]
+    },
+    "Editorial": {
+      "use_for": "News and magazine prose",
+      "sentence_endings": [
+        "သည်",
+        "ခဲ့သည်",
+        "မည်ဖြစ်သည်"
+      ],
+      "pronouns": "Third person; no first person unless quoted",
+      "avoid": [
+        "colloquial particles (ပေါ့၊ လေ၊ နော်)",
+        "AI filler (တစ်ဖက်တစ်လမ်းမှ)"
+      ]
+    },
+    "Colloquial": {
+      "use_for": "Dialogue, social posts, spoken register",
+      "sentence_endings": [
+        "တယ်",
+        "မယ်",
+        "လား",
+        "နော်"
+      ],
+      "pronouns": "ငါ/နင် or မင်း/ကျွန်တော် per relationship",
+      "avoid": [
+        "formal သည်/၏ endings",
+        "statutory wording"
+      ]
+    },
+    "Formal Institutional": {
+      "use_for": "NGO/ILO reports, official letters",
+      "sentence_endings": [
+        "ပါသည်",
+        "ဖြစ်ပါသည်",
+        "ရမည်"
+      ],
+      "pronouns": "ကျွန်တော်တို့ / အဖွဲ့အစည်းအနေဖြင့်",
+      "avoid": [
+        "colloquial particles",
+        "softening binding modals"
+      ]
+    },
+    "Literary": {
+      "use_for": "Fiction-adjacent prose polish only; translation belongs to burmese-literary-translator",
+      "sentence_endings": [
+        "သည်",
+        "ခဲ့၏",
+        "လေသည်"
+      ],
+      "pronouns": "Per character voice",
+      "avoid": [
+        "flattening rhythm into uniform sentence length",
+        "explaining subtext"
+      ]
+    }
+  }
+}

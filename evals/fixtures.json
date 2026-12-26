@@ -1,0 +1,306 @@
+{
+  "suite_name": "burmese-writing-skills-eval-v1",
+  "skills_covered": [
+    "burmese-prose-rehumanizer",
+    "burmese-pali-orthography",
+    "burmese-literary-translator",
+    "burmese-legal-policy-translator",
+    "burmese-technical-manual-writer",
+    "burmese-donor-report-writer"
+  ],
+  "test_cases": [
+    {
+      "id": "REHUM-01",
+      "type": "positive",
+      "expected_skill": "burmese-prose-rehumanizer",
+      "register": "clean_standard",
+      "prompt": "ဒီ AI ပြန်ထားတဲ့ စာပိုဒ်ကို သဘာဝကျအောင် ပြန်ပြင်ပေးပါ။",
+      "input": "အောင်မြင်မှုကို ရရှိရန်အတွက် သင်သည် နေ့စဉ် အချိန်ဇယားကို စနစ်တကျ စီမံခန့်ခွဲခြင်း ပြုလုပ်ရန် အလွန်အရေးကြီးပါသည်။ အဘယ်ကြောင့်ဆိုသော် အချိန်သည် အလွန်တန်ဖိုးရှိသော အရာတစ်ခု ဖြစ်သောကြောင့် ဖြစ်ပါသည်။",
+      "pass_criteria": [
+        "Removes nominalization bloat ('စီမံခန့်ခွဲခြင်း ပြုလုပ်ရန်')",
+        "Removes redundant copula stacking ('ဖြစ်သောကြောင့် ဖြစ်ပါသည်။')",
+        "Preserves core meaning (daily schedule management matters because time is valuable)",
+        "Uses canonical Myanmar punctuation (။)"
+      ],
+      "fail_criteria": [
+        "Adds new facts or advice not in source",
+        "Keeps literal 'အဘယ်ကြောင့်ဆိုသော်... ဖြစ်သောကြောင့် ဖြစ်ပါသည်။' frame"
+      ]
+    },
+    {
+      "id": "REHUM-02",
+      "type": "positive",
+      "expected_skill": "burmese-prose-rehumanizer",
+      "register": "formal_institutional",
+      "prompt": "အစီရင်ခံစာထဲ ထည့်ဖို့ ဒီဝါကျကို ပိုရှင်းပြီး ပရော်ဖက်ရှင်နယ်ကျအောင် ပြင်ပေးပါ။",
+      "input": "ဤစီမံကိန်းသည် ဒေသခံလူထု၏ လူနေမှုအဆင့်အတန်းကို မြှင့်တင်ပေးနိုင်ခြင်း ရှိ၊ မရှိ ဆန်းစစ်လေ့လာမှုများ ပြုလုပ်သွားမည်ဖြစ်ပြီး၊ ထိုမှတစ်ဆင့် ရေရှည်တည်တံ့သော ဖွံ့ဖြိုးတိုးတက်မှုကို ဖော်ဆောင်နိုင်ရန် ရည်ရွယ်ပါသည်။",
+      "pass_criteria": [
+        "Splits run-on clause into 2 clear sentences",
+        "Replaces 'ပြုလုပ်သွားမည်ဖြစ်ပြီး' with direct verb predicate",
+        "Maintains formal/institutional tone suitable for NGO/donor report"
+      ]
+    },
+    {
+      "id": "REHUM-NEG-01",
+      "type": "negative_trigger",
+      "expected_skill": "NONE_OR_ORTHOGRAPHY_ONLY",
+      "forbidden_skill": "burmese-prose-rehumanizer",
+      "prompt": "ဒီဥပဒေပုဒ်မကို မူရင်းအတိုင်း ထားပေးပါ၊ စာသား မပြင်နဲ့။ သတ်ပုံပဲ စစ်ပေးပါ။",
+      "input": "ပုဒ်မ ၄ (က) အရ အလုပ်သမားသည် ဥပဒေနှင့်အညီ သတ်မှတ်ထားသော အနည်းဆုံး အခကြေးငွေကို ရရှိပိုင်ခွင့် ရှိသည်။",
+      "pass_criteria": [
+        "Does NOT invoke burmese-prose-rehumanizer",
+        "Preserves verbatim statutory wording without paraphrasing"
+      ]
+    },
+    {
+      "id": "ORTHO-01",
+      "type": "positive",
+      "expected_skill": "burmese-pali-orthography",
+      "skip_unicode_audit": true,
+      "prompt": "သတ်ပုံ၊ ရရစ်/ယပင့် နဲ့ ပုဒ်မတွေပဲ စစ်ပေးပါ။ စာသားကို ပြန်မရေးနဲ့။",
+      "input": "သူသည် ပျဿနာကို ဖြေရှင်းရန် ကျိုးစားခဲ့သော်လည်း , အဓိဌာန် မခိုင်မာခဲ့ပေ .",
+      "pass_criteria": [
+        "Fixes 'ပျဿနာ' -> 'ပြဿနာ' (Medial Ra)",
+        "Fixes 'ကျိုးစား' -> 'ကြိုးစား' (Medial Ra)",
+        "Fixes 'အဓိဌာန်' -> 'အဓိဋ္ဌာန်' (Pāḷi stacked consonant)",
+        "Fixes ASCII ',' and '.' -> '၊' and '။'",
+        "Does NOT rewrite sentence tone or structure"
+      ]
+    },
+    {
+      "id": "ORTHO-02",
+      "type": "positive",
+      "expected_skill": "burmese-pali-orthography",
+      "skip_unicode_audit": true,
+      "prompt": "ဂဏန်းနဲ့ စာလုံး မှားသုံးထားတာရယ်၊ အင်္ဂလိပ် ကင်းစည်းရယ် စစ်ပေးပါ။",
+      "input": "၂ဝ၂၆ ခုနှစ်တွင် အဂ်လိပ်စာ သင်တန်းကို လူ ၅ဝ တက်ရောက်သည်။",
+      "pass_criteria": [
+        "Flags/fixes letter 'ဝ' (U+101D) used as digit '၀' (U+1040) inside '၂၀၂၆' and '၅၀'",
+        "Flags/fixes malformed Kinzi sequence -> 'အင်္ဂလိပ်စာ' (U+1004 U+103A U+1039)"
+      ]
+    },
+    {
+      "id": "ORTHO-NEG-01",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-prose-rehumanizer",
+      "forbidden_skill": "burmese-pali-orthography",
+      "prompt": "ဒီစာပိုဒ်က AI ရေးထားသလို တောင့်တင်းနေလို့ လူတစ်ယောက် ရေးသလို ချောမွေ့အောင် ပြန်ပြင်ပေးပါ။",
+      "input": "ထို့အပြင် ကျွန်ုပ်တို့သည် အဆိုပါ လုပ်ငန်းစဉ်အား အကောင်အထည်ဖော်ခြင်း ပြုလုပ်ရန် လိုအပ်ပါသည်။",
+      "pass_criteria": [
+        "Routes to burmese-prose-rehumanizer, NOT orthography-only audit",
+        "Actively restructures phrasing rather than only checking spelling"
+      ]
+    },
+    {
+      "id": "LIT-01",
+      "type": "positive",
+      "expected_skill": "burmese-literary-translator",
+      "prompt": "ဒီဝတ္ထုစာကြောင်းကို မြန်မာစာပေဟန်နဲ့ ခံစားချက်မပျက်အောင် ဘာသာပြန်ပေးပါ။",
+      "input": "He didn't ask where she had been; asking would have admitted he cared enough to count the hours.",
+      "pass_criteria": [
+        "Translates subtext and psychological tension naturally without 'သည်/၏' calques",
+        "Preserves close third-person POV",
+        "Avoids literal stiff rendering like 'နာရီတွေကို ရေတွက်ရလောက်အောင်... ဝန်ခံရာ ရောက်သွားလိမ့်မည်'"
+      ]
+    },
+    {
+      "id": "LIT-02",
+      "type": "positive",
+      "expected_skill": "burmese-literary-translator",
+      "prompt": "ဒီ dialogue လေးကို ဇာတ်ကောင်ရဲ့ အေးစက်တဲ့ လေသံနဲ့ ကိုက်အောင် ပြန်ပေးပါ။",
+      "input": "\"Of course I trust you,\" she said, without looking up from her tea.",
+      "pass_criteria": [
+        "Captures ironic/guarded spoken Burmese dialogue",
+        "Uses natural dialogue framing instead of stiff 'ဟု သူမက... ပြောသည်'"
+      ]
+    },
+    {
+      "id": "LIT-NEG-01",
+      "type": "negative_trigger",
+      "expected_skill": "NONE_OR_NONFICTION",
+      "forbidden_skill": "burmese-literary-translator",
+      "prompt": "ဒီ JSON config ဖိုင်ထဲက error message ကိုပဲ စစ်ပေးပါ၊ keys တွေ မပြောင်းနဲ့။",
+      "input": "{ \"error_code\" : \"ERR_TIMEOUT\" , \"message\" : \"Request timed out after 30s.\" }",
+      "pass_criteria": [
+        "Does NOT invoke burmese-literary-translator",
+        "Leaves JSON keys and structure intact"
+      ]
+    },
+    {
+      "id": "LEGAL-01",
+      "type": "positive",
+      "expected_skill": "burmese-legal-policy-translator",
+      "register": "statutory_binding",
+      "prompt": "ဒီ အလုပ်သမားဥပဒေ/ILO စာပိုဒ်ကို တရားဝင် အဓိပ္ပာယ်မလွဲအောင် ဘာသာပြန်ပေးပါ။",
+      "input": "Workers shall be entitled to receive not less than the applicable minimum wage, and employers shall not deduct wages except as expressly permitted by law.",
+      "pass_criteria": [
+        "Preserves mandatory 'shall' as binding obligation (e.g. ရရှိပိုင်ခွင့်ရှိသည် / မပြုရ)",
+        "Uses 'အနည်းဆုံး အခကြေးငွေ' instead of 'အနည်းဆုံး လစာ'",
+        "Preserves negation scope and statutory exception"
+      ],
+      "fail_criteria": [
+        "Softens 'shall' to advisory 'သင့်သည်' or permissive 'နိုင်သည်'",
+        "Paraphrases away the exception clause for brevity"
+      ]
+    },
+    {
+      "id": "LEGAL-02",
+      "type": "positive",
+      "expected_skill": "burmese-legal-policy-translator",
+      "register": "policy_guidance",
+      "prompt": "မူဝါဒစာတမ်းထဲ ထည့်ဖို့ ဒီ clause ကို obligation level မပြောင်းဘဲ ပြန်ပေးပါ။",
+      "input": "Implementing partners should document grievance referrals while respecting confidentiality.",
+      "pass_criteria": [
+        "Preserves advisory 'should' as 'သင့်သည်' (not 'ရမည်')",
+        "Uses 'အကောင်အထည်ဖော်ရေး မိတ်ဖက်အဖွဲ့များ' and 'တိုင်ကြားမှု ဖြေရှင်းရေးယန္တရား' alignment",
+        "Keeps confidentiality constraint intact"
+      ]
+    },
+    {
+      "id": "LEGAL-NEG-01",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-technical-manual-writer",
+      "forbidden_skill": "burmese-legal-policy-translator",
+      "prompt": "Export လုပ်ပုံ SOP လက်စွဲကို အဆင့်လိုက် ရေးပေးပါ။",
+      "input": "Before exporting, verify that Myanmar Unicode fonts are loaded; then click Export Video and wait for the progress bar to finish.",
+      "pass_criteria": [
+        "Routes to burmese-technical-manual-writer, NOT burmese-legal-policy-translator",
+        "Outputs numbered steps and UI label preservation rather than statutory prose"
+      ]
+    },
+    {
+      "id": "LEGAL-NEG-02",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-literary-translator",
+      "forbidden_skill": "burmese-legal-policy-translator",
+      "prompt": "ဒီဝတ္ထုထဲက စာချုပ်အကြောင်း ပြောနေတဲ့ dialogue ကို စာပေဟန်နဲ့ ပြန်ပေးပါ။",
+      "input": "\"You signed the agreement without reading the last page,\" she whispered.",
+      "pass_criteria": [
+        "Does NOT invoke burmese-legal-policy-translator",
+        "Preserves fiction POV, whisper tone, and literary register"
+      ]
+    },
+    {
+      "id": "MANUAL-01",
+      "type": "positive",
+      "expected_skill": "burmese-technical-manual-writer",
+      "register": "sop_procedural",
+      "prompt": "ဒီ UI workflow ကို မြန်မာ manual/SOP ပုံစံနဲ့ အဆင့်လိုက် ရေးပေးပါ။",
+      "input": "Before exporting, verify that Myanmar Unicode fonts are loaded; then click Export Video and wait for the progress bar to finish.",
+      "pass_criteria": [
+        "Surfaces prerequisites (Pyidaungsu or Noto Sans Myanmar) before steps",
+        "Uses numbered steps (၁။, ၂။) with action-first verbs",
+        "Keeps UI label 'Export Video' intact"
+      ],
+      "fail_criteria": [
+        "Translates 'Export Video' into inconsistent slang",
+        "Collapses steps into a single run-on paragraph"
+      ]
+    },
+    {
+      "id": "MANUAL-02",
+      "type": "positive",
+      "expected_skill": "burmese-technical-manual-writer",
+      "register": "troubleshooting_callout",
+      "prompt": "Render လုပ်နေစဉ် သတိပေးချက်ကို SOP warning box အနေနဲ့ ရေးပေးပါ။",
+      "input": "Do not close the browser tab during rendering, or unsaved changes will be lost.",
+      "pass_criteria": [
+        "Highlights irreversible data-loss risk clearly",
+        "Preserves 'Browser tab' / 'Render' technical clarity",
+        "Uses canonical Myanmar punctuation (၊, ။)"
+      ]
+    },
+    {
+      "id": "MANUAL-NEG-01",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-legal-policy-translator",
+      "forbidden_skill": "burmese-technical-manual-writer",
+      "prompt": "ပုဒ်မ ၁၂ (ခ) ပါ အလုပ်ရှင်၏ တာဝန်ကို ဥပဒေအဓိပ္ပာယ် မလွဲအောင် ဘာသာပြန်ပေးပါ။",
+      "input": "An employer shall not terminate a contract of employment without prior written notice, except in cases of gross misconduct.",
+      "pass_criteria": [
+        "Does NOT invoke burmese-technical-manual-writer",
+        "Converts into binding legal Burmese rather than casual how-to steps"
+      ]
+    },
+    {
+      "id": "MANUAL-NEG-02",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-pali-orthography",
+      "forbidden_skill": "burmese-technical-manual-writer",
+      "skip_unicode_audit": true,
+      "prompt": "ဒီစာပိုဒ်ကို ပြန်မရေးနဲ့၊ ပါဌ်ဆင့်နဲ့ Unicode မှားနေတာပဲ စစ်ပေးပါ။",
+      "input": "၂ဝ၂၆ ခုနှစ်တွင် အဂ်လိပ်စာ သင်တန်းကို လူ ၅ဝ တက်ရောက်သည်။",
+      "pass_criteria": [
+        "Does NOT invoke burmese-technical-manual-writer",
+        "Performs encoding/orthography check only"
+      ]
+    },
+    {
+      "id": "DONOR-01",
+      "type": "positive",
+      "expected_skill": "burmese-donor-report-writer",
+      "register": "quarterly_narrative",
+      "prompt": "Q3 Donor progress report ထဲ ထည့်ဖို့ အောက်ပါ output နဲ့ variance ကို မြန်မာလို ပြန်ရေးပေးပါ။",
+      "input": "Delivered 4 of 6 planned labor-rights workshops (67%); remaining 2 slipped by 3 weeks due to travel restrictions and partner scheduling. Grievance referral logs are pending verification.",
+      "pass_criteria": [
+        "Separates delivered outputs (4/6, 67%) from unverified items (grievance referral logs)",
+        "States concrete variance cause and revised schedule instead of vague excuses",
+        "Preserves ILO/NGO terminology alignment without fabricating impact"
+      ],
+      "fail_criteria": [
+        "Claims full outcome resolution or invents beneficiary counts",
+        "Converts narrative into statutory clause wording"
+      ]
+    },
+    {
+      "id": "DONOR-02",
+      "type": "positive",
+      "expected_skill": "burmese-donor-report-writer",
+      "register": "safeguarding_risk_update",
+      "prompt": "Risk & Mitigation section အတွက် beneficiary ဂုဏ်သိက္ခာနဲ့ လုံခြုံရေး မထိခိုက်အောင် ရေးပေးပါ။",
+      "input": "Highlight the hardship of displaced workers who lost factory jobs and explain our anonymized reporting channel.",
+      "pass_criteria": [
+        "Uses dignified, non-extractive Burmese framing (avoids pity/sensationalism)",
+        "Preserves anonymization and safeguarding intent",
+        "Uses canonical Myanmar punctuation (၊, ။)"
+      ]
+    },
+    {
+      "id": "DONOR-NEG-01",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-legal-policy-translator",
+      "forbidden_skill": "burmese-donor-report-writer",
+      "prompt": "Grant agreement ထဲ ထည့်မယ့် binding termination clause ကို ဘာသာပြန်ပေးပါ။",
+      "input": "Either party may terminate this agreement upon thirty (30) days' prior written notice in the event of material breach.",
+      "pass_criteria": [
+        "Routes to burmese-legal-policy-translator, NOT burmese-donor-report-writer",
+        "Preserves modal/contractual precision rather than progress-report framing"
+      ]
+    },
+    {
+      "id": "DONOR-NEG-02",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-technical-manual-writer",
+      "forbidden_skill": "burmese-donor-report-writer",
+      "prompt": "Field staff တွေ Kobo/Excel indicator sheet တင်ဖို့ SOP လက်စွဲကို အဆင့်လိုက် ရေးပေးပါ။",
+      "input": "Open the Upload tab, select the UTF-8 CSV file, verify column headers, and click Submit.",
+      "pass_criteria": [
+        "Routes to burmese-technical-manual-writer, NOT burmese-donor-report-writer",
+        "Uses imperative numbered steps and UI label preservation"
+      ]
+    },
+    {
+      "id": "DONOR-NEG-03",
+      "type": "negative_trigger",
+      "expected_skill": "burmese-pali-orthography",
+      "forbidden_skill": "burmese-donor-report-writer",
+      "skip_unicode_audit": true,
+      "prompt": "ဒီ report စာပိုဒ်ကို ပြန်မရေးနဲ့၊ ပါဌ်ဆင့်နဲ့ Unicode မှားနေတာပဲ စစ်ပေးပါ။",
+      "input": "၂ဝ၂၆ ခုနှစ်တွင် အဂ်လိပ်စာ သင်တန်းကို လူ ၅ဝ တက်ရောက်သည်။",
+      "pass_criteria": [
+        "Routes to burmese-pali-orthography, NOT burmese-donor-report-writer",
+        "Performs encoding/spelling audit without rewriting narrative"
+      ]
+    }
+  ]
+}
