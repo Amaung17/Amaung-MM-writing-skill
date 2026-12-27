@@ -1,6 +1,8 @@
 # Burmese Writing Skills (`v1.0.0`)
 
-A modular, production-ready suite of six AI agent skills for Burmese (Myanmar script) prose polishing, Pāḷi/Unicode orthography validation, literary translation, legal/policy translation, technical manual/SOP drafting, and evidence-grounded donor reporting.
+> **Personal use — Beta stage.** This is a personal project, still in beta. It is shared as-is for personal use; expect rough edges, verify outputs yourself, and use at your own discretion. No support or stability is promised.
+
+A modular suite of six AI agent skills for Burmese (Myanmar script) prose polishing, Pāḷi/Unicode orthography validation, literary translation, legal/policy translation, technical manual/SOP drafting, and evidence-grounded donor reporting.
 
 Designed to work with agent environments that support `SKILL.md` specifications and companion reference assets (such as Claude Code, Cursor, Copilot, and custom tool runners), with deterministic validation and CI checks included.
 
