@@ -1,7 +1,6 @@
 # Statutory Citations
 
-Template created 2026-12-26; the original Gemini conversation named this file
-but never gave its contents. Only add citations verified against the source
+Template: structure and examples only; replace with verified data before use. Only add citations verified against the source
 text — never invent statute numbers, years, or article titles.
 
 | Law / instrument (English) | Approved Burmese title | Citation form | Verified against | Date checked |

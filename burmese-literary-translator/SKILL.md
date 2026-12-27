@@ -16,7 +16,7 @@ description: >
 
 # Burmese Literary Translator
 
-**Priority:** Thihah's instruction and approved terminology override this skill.
+**Priority:** The user's instruction and approved terminology override this skill.
 
 ## Core Objective
 Render source literature into evocative, rhythmically grounded Burmese prose that reads as a native literary work rather than a translated draft—preserving authorial intent, emotional subtext, moral ambiguity, sensory detail, and distinct character voices.
@@ -27,7 +27,7 @@ Render source narratives into resonant, idiomatic Burmese that honors focalizati
 - `references/character-bible.md`: Character backgrounds, profiles, speech habits, POV constraints, voice notes, and psychological constraints.
 - `references/kinship-honorifics.md`: Pronoun and kinship address mappings, pair-based pronouns, kinship terms, and honorific shifts across relationships and power shifts.
 - `references/chapter-continuity.json`: Scene states, chapter-scoped revealed facts, timeline, locked names, and knowledge boundaries per chapter.
-- `../burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv`: Shared preferred Myanmar terms and `lock_verbatim = true` entries (cross-reference).
+- `references/termbase-ngo-labor.tsv`: Shared preferred Myanmar terms and `lock_verbatim = true` entries (cross-reference).
 
 ## Narrative & Register Calibration
 Match the Burmese literary register to the source text's gravity and POV:

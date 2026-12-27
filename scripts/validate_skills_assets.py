@@ -239,6 +239,20 @@ def validate_termbase(tsv_path: Path, errors: list[str], warnings: list[str]) ->
             )
 
 
+def validate_termbase_copies(repo_root: Path, canonical: Path, errors: list[str]) -> None:
+    """Every skill carries its own termbase copy; all copies must match the canonical file."""
+    if not canonical.exists():
+        return
+    canonical_bytes = canonical.read_bytes()
+    for copy in sorted(repo_root.glob("*/references/termbase-ngo-labor.tsv")):
+        if copy.resolve() == canonical.resolve():
+            continue
+        if copy.read_bytes() != canonical_bytes:
+            errors.append(
+                f"{copy}: Termbase copy differs from canonical {canonical}; keep all copies in sync."
+            )
+
+
 def validate_evals(evals_path: Path, errors: list[str], warnings: list[str]) -> None:
     if not evals_path.exists():
         errors.append(f"Missing evals file: {evals_path}")
@@ -322,6 +336,7 @@ def main() -> int:
 
     validate_skills_md(args.repo_root, errors, warnings)
     validate_termbase(args.termbase, errors, warnings)
+    validate_termbase_copies(args.repo_root, args.termbase, errors)
     validate_evals(args.evals, errors, warnings)
 
     for w in warnings:

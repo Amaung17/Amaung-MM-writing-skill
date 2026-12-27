@@ -10,7 +10,7 @@ description: >
 
 # Burmese Technical Manual & SOP Writer
 
-**Priority:** Thihah's instruction and approved terminology override this skill.
+**Priority:** The user's instruction and approved terminology override this skill.
 
 ## Core Objective
 Create scannable, unambiguous, action-oriented Burmese technical documentation that enables users or operators to complete tasks safely and reproducibly—keeping UI labels, commands, paths, and prerequisites exact.

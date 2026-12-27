@@ -1,5 +1,5 @@
 {
-  "_note": "Template created 2026-12-26 to fill the reference named in burmese-prose-rehumanizer/SKILL.md; the original Gemini conversation named this file but never gave its contents. Edit freely.",
+  "_note": "Template: structure and examples only. Edit freely with verified data.",
   "presets": {
     "Clean Standard": {
       "use_for": "Default: articles, emails, editorial copy",

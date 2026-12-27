@@ -1,7 +1,6 @@
 # Safety Callouts
 
-Template created 2026-12-26; the original Gemini conversation named this file
-but never gave its contents. Standard phrasing — reuse verbatim so warnings
+Template: structure and examples only; replace with verified data before use. Standard phrasing — reuse verbatim so warnings
 read consistently across manuals.
 
 > **ကြိုတင်လိုအပ်ချက်:** <prerequisite that must be true before step 1>

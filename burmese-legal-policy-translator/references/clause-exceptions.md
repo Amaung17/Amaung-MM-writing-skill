@@ -1,7 +1,6 @@
 # Clause Exceptions
 
-Template created 2026-12-26; the original Gemini conversation named this file
-but never gave its contents.
+Template: structure and examples only; replace with verified data before use.
 
 Record wording that must NOT be retranslated: prior-approved clauses,
 non-translatable definitions, annex codes, and placeholders.

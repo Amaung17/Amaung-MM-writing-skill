@@ -12,13 +12,13 @@ description: >
 
 # Burmese Donor Report Writer
 
-**Priority:** Thihah's instruction and approved terminology override this skill.
+**Priority:** The user's instruction and approved terminology override this skill.
 
 ## Core Objective
 Produce clear, verifiable, and accountability-driven Burmese donor report narratives that link activities to outputs/outcomes, explain schedule or budget variances honestly, honor locked institutional terminology, and avoid exaggerated or fabricated impact claims.
 
 ## Companion Assets
-- `../burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv`: Shared ILO/NGO preferred terms and `lock_verbatim = true` rules.
+- `references/termbase-ngo-labor.tsv`: Shared ILO/NGO preferred terms and `lock_verbatim = true` rules.
 - `references/grant-indicators.md`: Approved logframe indicators, targets, reporting periods, and grant codes.
 - `references/risk-register-notes.md`: Active safeguarding, operational, and political risk framing.
 

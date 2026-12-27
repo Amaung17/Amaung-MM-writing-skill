@@ -1,8 +1,6 @@
 # Kinship & Honorifics Matrix
 
-Template created 2026-12-26 following the directed-relationship structure
-described in the original Gemini conversation (turn 14), which described this
-file in prose but never gave its contents.
+Template: record directed relationships as they appear in the source text.
 
 Relationships are directional: how A addresses B is not how B addresses A.
 Record every directed pair that appears in dialogue, and note shifts when

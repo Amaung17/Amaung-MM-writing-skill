@@ -1,0 +1,25 @@
+source_term	preferred_myanmar	forbidden_variants	register	lock_verbatim
+collective bargaining	စုပေါင်းညှိနှိုင်းရေး	စုပေါင်းအပေးအယူလုပ်ခြင်း	formal_institutional	false
+collective bargaining agreement	စုပေါင်းညှိနှိုင်းရေး သဘောတူညီချက်	စုပေါင်းစာချုပ်ကြီး	formal_institutional	true
+minimum wage	အနည်းဆုံး အခကြေးငွေ	အနည်းဆုံး လစာ	formal_institutional	true
+living wage	နေထိုင်စရိတ် လုံလောက်သော လုပ်ခ	အသက်ရှင်ရပ်တည်ရေး လစာ	formal_institutional	false
+freedom of association	လွတ်လပ်စွာ အသင်းအဖွဲ့ ဖွဲ့စည်းခွင့်	အသင်းအဖွဲ့ လွတ်လပ်မှု	formal_institutional	true
+trade union	အလုပ်သမားသမဂ္ဂ	ကုန်သွယ်မှုသမဂ္ဂ	formal_institutional	false
+forced labor	အတင်းအဓမ္မ ခိုင်းစေမှု	အတင်းအကျပ် လုပ်အား	formal_institutional	true
+child labor	ကလေးအလုပ်သမား ခိုင်းစေမှု	ကလေးအလုပ်လုပ်ခြင်း	formal_institutional	true
+occupational safety and health	လုပ်ငန်းခွင် ဘေးကင်းလုံခြုံရေးနှင့် ကျန်းမာရေး	အလုပ်ရုံ ကျန်းမာရေး	formal_institutional	false
+grievance mechanism	တိုင်ကြားမှု ဖြေရှင်းရေးယန္တရား	မကျေနပ်ချက် စနစ်	formal_institutional	false
+due diligence	သေချာစွာ စိစစ်ဆောင်ရွက်မှု	စေ့စပ်စစ်ဆေးခြင်း	formal_institutional	false
+human rights due diligence	လူ့အခွင့်အရေး သေချာစွာ စိစစ်ဆောင်ရွက်မှု	လူ့အခွင့်အရေး စစ်ဆေးရေး	formal_institutional	false
+social dialogue	လူမှုရေးဆိုင်ရာ ဆွေးနွေးညှိနှိုင်းမှု	လူမှုစကားဝိုင်း	formal_institutional	false
+tripartite consultation	သုံးပွင့်ဆိုင် ညှိနှိုင်းဆွေးနွေးမှု	သုံးဦးပေါင်း ဆွေးနွေးပွဲ	formal_institutional	true
+decent work	သင့်လျော်ကောင်းမွန်သော အလုပ်အကိုင်	ကောင်းမွန်တဲ့ အလုပ်	formal_institutional	true
+international labor standards	နိုင်ငံတကာ အလုပ်သမား စံနှုန်းများ	နိုင်ငံတကာ အလုပ်စည်းမျဉ်း	formal_institutional	true
+working conditions	လုပ်ငန်းခွင် အခြေအနေများ	အလုပ်လုပ်ပုံ အခြေအနေ	formal_institutional	false
+severance pay	လုပ်သက်ဆုကြေး / ထွက်ခွာစရိတ်	အလုပ်ထွက်ငွေ	formal_institutional	false
+unfair dismissal	မတရား အလုပ်မှ ထုတ်ပယ်ခြင်း	မမျှတသော အလုပ်ဖြုတ်မှု	formal_institutional	false
+implementing partner	အကောင်အထည်ဖော်ရေး မိတ်ဖက်အဖွဲ့	လုပ်ဖော်ကိုင်ဖက် အဖွဲ့	formal_institutional	false
+labour dispute case	Labour Dispute Case	အလုပ်သမားအငြင်းပွားမှုအမှု	formal_institutional	true
+union leader (paralegal)	Union Leader (Paralegal)		formal_institutional	true
+beneficiary	အကျိုးခံစားခွင့်ရှိသူ	အကျိုးခံစားရသူ	formal_institutional	true
+menstrual leave	ဓမ္မတာခွင့်		formal_institutional	true

@@ -12,13 +12,13 @@ description: >
 
 # Burmese Legal & Policy Translator
 
-**Priority:** Thihah's instruction and approved terminology override this skill.
+**Priority:** The user's instruction and approved terminology override this skill.
 
 ## Core Objective
 Produce legally faithful, unambiguous, and institutionally consistent Burmese prose for statutory, contractual, and policy texts—prioritizing normative precision, modal accuracy, and termbase fidelity over stylistic variation.
 
 ## Companion Assets
-- `../burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv`: Preferred Burmese terms, forbidden variants, and `lock_verbatim = true` rules.
+- `references/termbase-ngo-labor.tsv`: Preferred Burmese terms, forbidden variants, and `lock_verbatim = true` rules.
 - `references/statutory-citations.md`: Approved law titles, section numbering conventions, and bilingual cross-references.
 - `references/clause-exceptions.md`: Non-translatable definitions, annex codes, and prior-approved wording.
 
@@ -29,7 +29,7 @@ Produce legally faithful, unambiguous, and institutionally consistent Burmese pr
    - Advisory / Non-binding (`should`, `recommended`): Use `သင့်သည်`—never upgrade to `ရမည်`.
    - Prohibitive (`shall not`, `must not`, `prohibited`): Explicitly preserve negation scope so obligations do not shift to optional exceptions.
 2. **Structural Fidelity:** Maintain section/subsection numbering (`ပုဒ်မ`, `အပိုဒ်`, `(က)`, `(ခ)`), cross-references, provisos (`သို့ရာတွင်`), and definitions (`ဆိုသည်မှာ`).
-3. **Defined Terms & Lock Enforcement:** Honor `lock_verbatim = true` entries in `../burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv` and keep defined terms consistent throughout the document.
+3. **Defined Terms & Lock Enforcement:** Honor `lock_verbatim = true` entries in `references/termbase-ngo-labor.tsv` and keep defined terms consistent throughout the document.
 
 ## Anti-Pattern Replacement Table (Legal & Policy Traps)
 | Risky / Sloppy Rendering | Controlled Legal/Policy Form | Why It Matters |
@@ -52,7 +52,7 @@ Produce legally faithful, unambiguous, and institutionally consistent Burmese pr
 
 ## Editing Workflow
 1. **Extract normative anchors:** Identify defined terms, citations, dates, thresholds, and modal verbs before drafting.
-2. **Apply termbase locks:** Check `../burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv` and `references/statutory-citations.md` for mandatory equivalents.
+2. **Apply termbase locks:** Check `references/termbase-ngo-labor.tsv` and `references/statutory-citations.md` for mandatory equivalents.
 3. **Draft with scope boundaries:** Preserve conditional clauses, exceptions, and cross-references without collapsing sentences for brevity.
 4. **Ambiguity audit:** Flag any source ambiguity (e.g., `and/or`, unclear antecedent, untranslated statute title) instead of silently resolving it.
 5. **Encoding & QC handoff:** Route to `burmese-pali-orthography` for canonical Unicode/Pāḷi verification without altering wording.

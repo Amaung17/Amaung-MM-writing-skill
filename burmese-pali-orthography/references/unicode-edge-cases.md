@@ -1,7 +1,6 @@
 # Unicode Edge Cases
 
-Template created 2026-12-26; the original Gemini conversation named this file
-but never gave its contents. Record verified exceptions here before treating
+Template: structure and examples only; replace with verified data before use. Record verified exceptions here before treating
 them as errors.
 
 ## Kinzi (ကင်းစည်း)

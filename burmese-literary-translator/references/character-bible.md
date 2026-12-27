@@ -1,8 +1,6 @@
 # Character Bible
 
-Template created 2026-12-26 following the structure described in the original
-Gemini conversation (turn 14), which described this file in prose but never
-gave its contents. Fill one section per character; keep it factual — no
+Template: fill one section per character; keep it factual — no
 invented backstory.
 
 ## <Character name> (<Burmese rendering>)

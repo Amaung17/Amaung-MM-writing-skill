@@ -1,7 +1,6 @@
 # Hardware & Environment Notes
 
-Template created 2026-12-26; the original Gemini conversation named this file
-but never gave its contents. Record the assumed environment per manual so
+Template: structure and examples only; replace with verified data before use. Record the assumed environment per manual so
 steps do not silently depend on one machine.
 
 | Item | Assumption | Notes |

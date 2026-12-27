@@ -1,41 +1,21 @@
-# Burmese Writing & Orthography Agent Skills
+# Burmese Writing Skills (`v1.0.0`)
 
-Production-oriented agent skills for Burmese (Myanmar script) prose polishing, Pāḷi/Unicode orthography validation, literary translation, legal/policy translation, technical manuals, and donor reporting. Each skill is kept modular so routing stays deterministic, context stays lean, and domain glossaries or continuity states remain separated from instructions.
+A modular, production-ready suite of six AI agent skills for Burmese (Myanmar script) prose polishing, Pāḷi/Unicode orthography validation, literary translation, legal/policy translation, technical manual/SOP drafting, and evidence-grounded donor reporting.
 
-Start with `SYSTEM_ROUTING_PROMPT.md`: it decides which single skill handles a request, which skills are forbidden for it, and the sequential pipelines for multi-stage work.
+Designed to work with agent environments that support `SKILL.md` specifications and companion reference assets (such as Claude Code, Cursor, Copilot, and custom tool runners), with deterministic validation and CI checks included.
 
 ## Included Skills
 
-| # | Skill | Primary domain | Key guardrail / lock |
-| :--- | :--- | :--- | :--- |
-| 1 | `burmese-prose-rehumanizer` | Rewriting stiff AI/MT Burmese into natural, register-calibrated prose | `termbase-ngo-labor.tsv` (`lock_verbatim = true`); never on binding legal text |
-| 2 | `burmese-pali-orthography` | Myanmar Unicode, kinzi, medials, Pāḷi stacking audit | Encoding/spelling only; minimal diff, no prose rewrite |
-| 3 | `burmese-literary-translator` | Fiction, memoir, dialogue, subtext translation | Character bible, kinship/honorifics, chapter continuity |
-| 4 | `burmese-legal-policy-translator` | Statutes, contracts, MOUs, ILO/NGO policy | Modal calibration (shall/must/may/should), clause structure, termbase locks |
-| 5 | `burmese-technical-manual-writer` | Manuals, SOPs, runbooks, UI guides | Action-first numbered steps; UI labels/CLI/paths verbatim |
-| 6 | `burmese-donor-report-writer` | Donor progress narratives, variance, logframe, safeguarding | Evidence-grounded indicators; never invent counts or impact |
+| Skill Directory | Domain | Primary Guardrail / Asset |
+| :--- | :--- | :--- |
+| `burmese-prose-rehumanizer` | De-AIing, smoothing, and register calibration of existing Burmese drafts | `references/termbase-ngo-labor.tsv`, `references/register-presets.json` |
+| `burmese-pali-orthography` | Unicode ordering, Zawgyi-like heuristics, virama/medial checks, Pāḷi orthography | `references/pali-loanwords-allowlist.txt`, `references/unicode-edge-cases.md` |
+| `burmese-literary-translator` | Fiction, POV, subtext, dialogue, and character continuity | `references/character-bible.md`, `references/kinship-honorifics.md`, `references/chapter-continuity.json` |
+| `burmese-legal-policy-translator` | Statutes, contracts, MOUs, compliance clauses, modal precision | `references/statutory-citations.md`, `references/clause-exceptions.md` |
+| `burmese-technical-manual-writer` | SOPs, runbooks, training guides, UI walkthroughs | `references/ui-glossary.tsv`, `references/safety-callouts.md`, `references/hardware-env-notes.md` |
+| `burmese-donor-report-writer` | Grant progress narratives, logframe variances, safeguarding updates | `references/grant-indicators.md`, `references/risk-register-notes.md` |
 
-## Asset & Precedence Rules
-
-1. **Routing first.** `SYSTEM_ROUTING_PROMPT.md` wins over any single skill's self-description. Route by primary intent; never blend conflicting skills in one pass.
-2. **Verbatim locks beat style.** Statutory clauses, UI labels, CLI flags, JSON keys, grant IDs, and `lock_verbatim = true` termbase entries are never rewritten for smoothness.
-3. **Termbase is shared.** `burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv` is the single source for preferred/forbidden NGO-labour terms (24 rows: the original 20 Gemini proposals plus 4 Thihah-approved locked terms — Labour Dispute Case, Union Leader (Paralegal), အကျိုးခံစားခွင့်ရှိသူ, ဓမ္မတာခွင့်); other skills reference it instead of keeping copies.
-4. **References are templates until filled.** Files marked "Template created 2026-12-26" were named in the original conversation but never given contents; they carry structure and examples only, no invented facts. Replace example rows with verified data before relying on them.
-5. **Orthography runs last, alone.** `burmese-pali-orthography` may close a pipeline as an encoding/spelling check; it never changes wording, register, or obligations.
-
-## Validation & Testing
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/validate_skills_assets.py \
-  --repo-root . \
-  --termbase burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv \
-  --evals evals/fixtures.json
-```
-
-The validator (stdlib only) checks SKILL.md frontmatter (`name`/`description`, name = folder) for all six skills, termbase header/locks/duplicates, eval fixture structure, and Myanmar Unicode ordering/Zawgyi-like artifacts. CI runs the same two commands on pull requests and pushes to `main` (`.github/workflows/validate-skills.yml`).
-
-## Package Layout
+## Repository Layout
 
 ```text
 burmese-writing-skills/
@@ -43,6 +23,7 @@ burmese-writing-skills/
 │   └── workflows/
 │       └── validate-skills.yml
 ├── README.md
+├── LICENSE
 ├── SYSTEM_ROUTING_PROMPT.md
 ├── scripts/
 │   └── validate_skills_assets.py
@@ -58,17 +39,20 @@ burmese-writing-skills/
 ├── burmese-pali-orthography/
 │   ├── SKILL.md
 │   └── references/
+│       ├── termbase-ngo-labor.tsv
 │       ├── pali-loanwords-allowlist.txt
 │       └── unicode-edge-cases.md
 ├── burmese-literary-translator/
 │   ├── SKILL.md
 │   └── references/
+│       ├── termbase-ngo-labor.tsv
 │       ├── character-bible.md
 │       ├── kinship-honorifics.md
 │       └── chapter-continuity.json
 ├── burmese-legal-policy-translator/
 │   ├── SKILL.md
 │   └── references/
+│       ├── termbase-ngo-labor.tsv
 │       ├── statutory-citations.md
 │       └── clause-exceptions.md
 ├── burmese-technical-manual-writer/
@@ -80,17 +64,49 @@ burmese-writing-skills/
 └── burmese-donor-report-writer/
     ├── SKILL.md
     └── references/
+        ├── termbase-ngo-labor.tsv
         ├── grant-indicators.md
         └── risk-register-notes.md
 ```
 
-## Source Note
+## Routing Boundaries
 
-Extracted verbatim from the original Gemini conversation of 2026-12-26 ("မြန်မာစာပေ အရေးအသားကျွမ်းကျင်မှုများ", https://share.gemini.google/ZMZI7ttndICz), where the package existed only as chat text. Deliberate changes made during packaging, and nothing else:
+Start with `SYSTEM_ROUTING_PROMPT.md`. It routes each request to one skill by primary intent and defines which skills must not be blended in a single pass:
 
-- The three core skills (`burmese-prose-rehumanizer`, `burmese-pali-orthography`, `burmese-literary-translator`) merge the fuller turn 17 versions with the later, shorter turn 35 versions, keeping every section from both.
-- `SYSTEM_ROUTING_PROMPT.md` is the turn 23 five-skill routing prompt plus the sixth skill, `burmese-donor-report-writer` (routing row, donor-vs-legal tie-breaker, Donor Report QC pipeline), as the conversation itself directed in turn 27.
-- `scripts/validate_skills_assets.py` is the turn 36 validator with one fix: the visual-order U+1031 regex gained a negative lookbehind so correct words like ကြိုးစား (U+1031 after a medial) are not flagged as Zawgyi order.
-- `evals/fixtures.json` merges the three original suites (turns 13, 21, 28; 22 cases) into one file, with `"skip_unicode_audit": true` added to the four intentional-error cases (ORTHO-01, ORTHO-02, MANUAL-NEG-02, DONOR-NEG-03) so the validator does not fail on its own test inputs.
-- Reference files the conversation named but never wrote are included as clearly marked templates (see Asset & Precedence Rules, rule 4).
-- Comparison-driven fixes (2026-12-26, Thihah-approved): every skill carries the priority line "Thihah's instruction and approved terminology override this skill"; the literary explicit-content guardrail was deleted entirely at Thihah's direction; the legal skill's termbase path points to the shared file in `burmese-prose-rehumanizer/references/`; four Thihah-approved locked terms were added to the termbase (20 → 24 rows).
+- Existing Burmese prose that needs de-AIing or register calibration → `burmese-prose-rehumanizer`.
+- Spelling, Pāḷi stacking, medials, or Unicode audit only → `burmese-pali-orthography` (minimal diff; no prose rewrite).
+- Fiction, memoir, dialogue, and narrative translation → `burmese-literary-translator`.
+- Statutes, contracts, MOUs, and binding policy clauses → `burmese-legal-policy-translator` (modal precision for shall/must/may/should).
+- Manuals, SOPs, runbooks, and UI walkthroughs → `burmese-technical-manual-writer` (UI labels, CLI flags, and paths verbatim).
+- Donor progress narratives, logframe variance, and safeguarding updates → `burmese-donor-report-writer` (never invent counts or impact).
+
+## Routing & Anti-Collision Rules
+
+- **Intent-first routing:** See `SYSTEM_ROUTING_PROMPT.md` for routing rules, negative triggers, and sequential pipelines (e.g., drafting a donor narrative before running a minimal-diff orthography audit).
+- **Locked assets:** Do not run prose rehumanization over binding legal clauses or alter `lock_verbatim = true` entries in termbases.
+- **Public templates:** Values inside `burmese-donor-report-writer/references/grant-indicators.md` and `risk-register-notes.md` are synthetic placeholders. Copy them into a private workspace before inserting live grant numbers or safeguarding notes.
+
+## Reference Assets
+
+Reference files are templates until filled with verified data. Never commit live incident logs or PII to a public bundle.
+
+`termbase-ngo-labor.tsv` is shared across the skills that use it; each carries an identical copy in its own `references/` folder so every skill works standalone or as a pack, and the validator fails if the copies drift apart.
+
+## Local Verification
+
+Run unit tests and asset/frontmatter/Unicode validation from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -v && \
+python3 scripts/validate_skills_assets.py \
+  --repo-root . \
+  --termbase burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv \
+  --evals evals/fixtures.json
+```
+
+The validator (Python standard library only) checks `SKILL.md` frontmatter (`name`/`description`, name = folder) for all six skills, termbase structure and copy consistency, eval fixture structure, and Myanmar Unicode ordering/Zawgyi-like artifacts. GitHub Actions (`.github/workflows/validate-skills.yml`) runs the same unit tests and validation on pull requests, pushes to `main`, and manual dispatch.
+
+## Privacy & Licensing
+
+- **No PII or live donor records:** All shipped fixtures and reference templates are sanitized for public distribution.
+- **License:** [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE). Attribution required; commercial use is not permitted.

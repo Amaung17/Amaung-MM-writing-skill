@@ -15,7 +15,7 @@ description: >
 
 # Burmese Prose Rehumanizer
 
-**Priority:** Thihah's instruction and approved terminology override this skill.
+**Priority:** The user's instruction and approved terminology override this skill.
 
 ## Core Objective
 Transform stiff, machine-translated, or formulaic Burmese text into prose that reads as if written natively by a careful, literate speaker in the requested register—without altering factual claims, moral/emotional intent, or named entities.

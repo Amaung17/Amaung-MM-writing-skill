@@ -1,23 +1,23 @@
-# Grant Indicators & Verification Reference
+# Grant Indicators & Verification Reference (Sample Template)
 
-Use this file as the single source of truth for reporting periods, logframe targets, locked acronyms, and verification status before drafting any narrative in `burmese-donor-report-writer`.
+> **Note:** All values below are synthetic placeholders for demonstration. Replace them with your project's approved logframe data in a private copy before drafting live reports.
 
 ## Grant Metadata
-- **Grant / Project Code:** ILO-MM-LAB-2026-Q3
-- **Reporting Period:** 2026-07-01 to 2026-09-30 (Q3)
-- **Lead & Implementing Partners:** Implementing Partner Network (Yangon & Hlaingthaya / Shwepyithar industrial corridors)
-- **Locked Acronyms / Terms:** `ILO`, `OSH`, `GM` (Grievance Mechanism), `HRDD`, `အနည်းဆုံး အခကြေးငွေ`, `စုပေါင်းညှိနှိုင်းရေး`
+- **Grant / Project Code:** `<DONOR-PROJECT-CODE-YYYY-QN>`
+- **Reporting Period:** `<YYYY-MM-DD>` to `<YYYY-MM-DD>` (`<PERIOD_LABEL>`)
+- **Lead & Implementing Partners:** `<LEAD_ORG_NAME>` & `<IMPLEMENTING_PARTNER_NETWORK>` (`<REGION_OR_SITE_PLACEHOLDER>`)
+- **Locked Acronyms / Terms:** `<ACRON_1>`, `<ACRON_2>`, `GM` (Grievance Mechanism), `အနည်းဆုံး အခကြေးငွေ`, `စုပေါင်းညှိနှိုင်းရေး`
 
 ## Logframe Indicator Table
 
 | Indicator ID | Level | Indicator Summary | Baseline | Target (Period) | Actual (Reported) | Verification Status (MOV) | Burmese Preferred Framing |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `IND-01` | Output | Labor-rights & OSH workshops delivered | 0 | 6 sessions | 4 sessions (67%) | Verified (attendance sheets) | `လုပ်ငန်းခွင် အခွင့်အရေးနှင့် OSH သင်တန်း (၄) ကြိမ် (၆၇%) ပြီးစီး` |
-| `IND-02` | Output | Workers trained on grievance channels | 0 | 180 workers | 112 workers | Pending verification | `အတည်ပြုရန် ကျန်ရှိနေသော တိုင်ကြားမှု ယန္တရား သင်တန်းသား စာရင်း` |
-| `IND-03` | Outcome | Factory grievance referrals resolved with consent | 0% | 75% | 50% (partial log) | Draft / unverified | `သဘောတူညီချက်ဖြင့် ဖြေရှင်းပြီးစီးမှု (ကနဦး မှတ်တမ်းအရ ၅၀%)` |
-| `IND-04` | Output | Partner self-declaration & compliance mappings | 0 | 12 partners | 12 partners (100%) | Verified (signed forms) | `မိတ်ဖက်အဖွဲ့ (၁၂) ခု၏ မိမိကိုယ်ကိုယ် ကြေညာချက် မှတ်တမ်းများ` |
+| `IND-01` | Output | Training workshops delivered | `0` | `<TARGET_N>` sessions | `<ACTUAL_N>` sessions (`<PCT>%`) | Verified (attendance sheets) | `<TOPIC> သင်တန်း (<ACTUAL_N>) ကြိမ် (<PCT>%) ပြီးစီး` |
+| `IND-02` | Output | Participants trained on feedback channels | `0` | `<TARGET_N>` people | `<ACTUAL_N>` people | Pending verification | `အတည်ပြုရန် ကျန်ရှိနေသော တိုင်ကြားမှု ယန္တရား သင်တန်းသား စာရင်း` |
+| `IND-03` | Outcome | Referrals resolved with informed consent | `0%` | `<TARGET_PCT>%` | `<ACTUAL_PCT>%` (partial log) | Draft / unverified | `သဘောတူညီချက်ဖြင့် ဖြေရှင်းပြီးစီးမှု (ကနဦး မှတ်တမ်းအရ <ACTUAL_PCT>%)` |
+| `IND-04` | Output | Partner compliance self-declarations | `0` | `<TARGET_N>` partners | `<ACTUAL_N>` partners | Verified (signed forms) | `မိတ်ဖက်အဖွဲ့ (<ACTUAL_N>) ခု၏ မိမိကိုယ်ကိုယ် ကြေညာချက် မှတ်တမ်းများ` |
 
-## Reporting Rules for This Grant
+## Reporting Rules
 1. **Unverified Numbers:** Do not present `Pending verification` or `Draft / unverified` figures as final impact; explicitly mark them as provisional.
-2. **Attribution vs. Contribution:** State that workshop delivery supports partner readiness; do not claim sole attribution for macro wage or compliance shifts.
-3. **Variance Threshold:** Any slippage greater than 10% or more than 2 weeks requires a root-cause note, revised target date, and owner in the report narrative.
+2. **Attribution vs. Contribution:** State that activities support partner readiness; do not claim sole attribution for macro shifts.
+3. **Variance Threshold:** Any slippage greater than `<THRESHOLD_PCT>%` or more than `<THRESHOLD_WEEKS>` weeks requires a root-cause note, revised target date, and owner in the report narrative.

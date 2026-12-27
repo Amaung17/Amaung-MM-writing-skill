@@ -15,7 +15,7 @@ description: >
 
 # Burmese & Pāḷi Orthography & Unicode Validator
 
-**Priority:** Thihah's instruction and approved terminology override this skill.
+**Priority:** The user's instruction and approved terminology override this skill.
 
 ## Core Objective
 Ensure strict orthographic accuracy and canonical **Unicode (ISO/IEC 10646 / Myanmar Unicode 5.1+)** encoding for Burmese and Pāḷi texts in Myanmar script without altering the author's tone, register, sentence structure, or intended meaning.
@@ -25,7 +25,7 @@ Verify and normalize Myanmar script encoding and Pāḷi/Burmese orthography wit
 ## Companion Assets
 - `references/pali-loanwords-allowlist.txt`: Approved Pāḷi/Sanskrit spellings, loanwords, and stacked forms.
 - `references/unicode-edge-cases.md`: Known virama, kinzi, medial, zero-width space, ethnic-script exceptions, shaping exceptions, and legacy codepoint notes.
-- `../burmese-prose-rehumanizer/references/termbase-ngo-labor.tsv`: Shared preferred Myanmar terms and `lock_verbatim = true` entries (cross-reference; locked terms are not altered in an orthography pass).
+- `references/termbase-ngo-labor.tsv`: Shared preferred Myanmar terms and `lock_verbatim = true` entries (cross-reference; locked terms are not altered in an orthography pass).
 
 ## Audit & Normalization Rules
 1. **Canonical Unicode Order:** Fix visual-order `U+1031` placement, malformed virama (`U+1039`) sequences, and medial ordering anomalies without altering semantic content.
